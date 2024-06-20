@@ -26,7 +26,20 @@ public class UserChoice {
          System.out.println("Uh oh, that is not allowed. Try again");
          schoolName();
       } else {
-         System.out.println(school);
+         teacherName();
+      }
+   }
+
+   private static void teacherName() {
+      System.out.println("What should this teacher be called?");
+
+      String teacherName = scanner.nextLine();
+      if (containsProfanity(teacherName) || containsNumbers(teacherName)) {
+         System.out.println("Uh oh, that is not allowed. Try again");
+         teacherName();
+      } else {
+//         courseAmount();
+         System.out.println(teacherName);
       }
    }
 
