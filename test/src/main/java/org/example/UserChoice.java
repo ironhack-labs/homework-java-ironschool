@@ -26,7 +26,22 @@ public class UserChoice {
          System.out.println("Uh oh, that is not allowed. Try again");
          schoolName();
       } else {
-         teacherName();
+         TeacherQuantity();
+      }
+   }
+
+   private static void TeacherQuantity() {
+      System.out.println("How many teachers should be in this school?");
+      while(true){
+         try{
+            int TeacherQuantity = scanner.nextInt();
+            scanner.nextLine();
+            teacherName();
+            break;
+         } catch (InputMismatchException e){
+            System.out.println("Uh oh, please enter a number. Try again");
+            scanner.next();
+         }
       }
    }
 
