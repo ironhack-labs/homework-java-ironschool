@@ -13,19 +13,25 @@ public class UserChoice {
 //   private static List<Course> courses = new ArrayList<>();
 
    public static void main(String[] args) {
+      // I want this printing out first to prompt the user on what to do next
       System.out.println("Welcome to Advanced Inc \n");
       System.out.println("Choose the school name: ");
+      //this method below is for the beginning of the sequence
       schoolName();
    }
 
    private static void schoolName() {
+      //this while loop allows a checker for profanity or numbers to check the name before it stores it.
       while(true){
-
+      // assigning the school a scanner
       String school = scanner.nextLine();
+      //this is implementing the profanity checker
       if (containsProfanity(school) || containsNumbers(school)) {
          System.out.println("Uh oh, that is not allowed. Try again");
+         //restarts the process to ask the name for the school
          schoolName();
       } else {
+         //accepts the value and stores it. Initiates the next prompt
          TeacherQuantity();
          break;
       }
@@ -50,7 +56,56 @@ public class UserChoice {
          }
       }
       collectTeacherNames(teacherQuantity);
+      courseQuantity();
    }
+
+   //Create the course process
+
+   private static void courseQuantity() {
+      System.out.println("How many course should this school have?");
+      int courseQuantity = -1;
+      while(true){
+         try{
+            courseQuantity = scanner.nextInt();
+            scanner.nextLine();
+            if(courseQuantity > 0) {
+               break;
+            }else {
+               System.out.println("Enter a number above ZERO");
+            }
+         } catch (InputMismatchException e) {
+            System.out.println("Uh oh, please enter a number. Try again");
+            scanner.next();
+         }
+      }
+      collectCourseNames(courseQuantity);
+   }
+
+   private static void collectCourseNames(int CourseQuantity){
+      String[] courseNames = new String[CourseQuantity];
+      for(int i = 0; i < CourseQuantity; i++){
+         courseNames[i] = getCourseName(i);
+      }
+      //For testing purpose
+      System.out.println("course names:");
+      for(String name : courseNames){
+         System.out.println(name);
+      }
+   }
+
+   public static String getCourseName(int i){
+      while(true){
+         System.out.println("What should this course be called?");
+         String getCourseName = scanner.nextLine();
+         if (containsProfanity(getCourseName) || containsNumbers(getCourseName)) {
+            System.out.println("Uh oh, that is not allowed. Try again");
+         }else {
+            return getCourseName;
+         }
+      }
+   }
+
+
 
    private static void collectTeacherNames(int TeacherQuantity){
       String[] teacherNames = new String[TeacherQuantity];
