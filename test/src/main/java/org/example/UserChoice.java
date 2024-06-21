@@ -59,6 +59,18 @@ public class UserChoice {
       courseQuantity();
    }
 
+   public static String getTeacherName(int i){
+      while(true){
+         System.out.println("What should this teacher be called?");
+         String teacherName = scanner.nextLine();
+         if (containsProfanity(teacherName) || containsNumbers(teacherName)) {
+            System.out.println("Uh oh, that is not allowed. Try again");
+         }else {
+            return teacherName;
+         }
+      }
+   }
+
    //Create the course process
 
    private static void courseQuantity() {
@@ -119,17 +131,27 @@ public class UserChoice {
       }
    }
 
-   public static String getTeacherName(int i){
-      while(true){
-         System.out.println("What should this teacher be called?");
-         String teacherName = scanner.nextLine();
-         if (containsProfanity(teacherName) || containsNumbers(teacherName)) {
-            System.out.println("Uh oh, that is not allowed. Try again");
-         }else {
-            return teacherName;
-         }
+   //Begins the commands for the next course of action
+
+   public static void commandMenu(){
+      boolean exit = false;
+      while(!exit){
+         System.out.println("Please select from the following options");
+         System.out.println("1. ENROLL");
+         System.out.println("2. ASSIGN");
+         System.out.println("3. SHOW COURSES");
+         System.out.println("4. LOOKUP COURSE");
+         System.out.println("5. SHOW STUDENTS");
+         System.out.println("6. LOOKUP STUDENT");
+         System.out.println("7. SHOW TEACHERS");
+         System.out.println("8. LOOKUP TEACHER");
+         System.out.println("9. SHOW PROFIT");
       }
    }
+
+
+
+
 
 
    public static boolean containsProfanity(String input) {
