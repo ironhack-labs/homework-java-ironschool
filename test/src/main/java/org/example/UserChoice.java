@@ -146,6 +146,7 @@ public class UserChoice {
          System.out.println("7. SHOW TEACHERS");
          System.out.println("8. LOOKUP TEACHER");
          System.out.println("9. SHOW PROFIT");
+         System.out.println("0. EXIT");
          System.out.println("SELECT THE NUMBER: ");
 
          int selection = scanner.nextInt();
@@ -176,6 +177,9 @@ public class UserChoice {
                break;
             case 9:
                showProfit();
+               break;
+            case 0:
+               exit = true;
                break;
          }
       }
