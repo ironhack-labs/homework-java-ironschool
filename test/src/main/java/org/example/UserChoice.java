@@ -146,6 +146,38 @@ public class UserChoice {
          System.out.println("7. SHOW TEACHERS");
          System.out.println("8. LOOKUP TEACHER");
          System.out.println("9. SHOW PROFIT");
+         System.out.println("SELECT THE NUMBER: ");
+
+         int selection = scanner.nextInt();
+         switch (selection){
+            case 1:
+               enroll();
+               break;
+            case 2:
+               assign();
+               break;
+            case 3:
+               showCourses();
+               break;
+            case 4:
+               lookupCourse();
+               break;
+            case 5:
+               showStudents();
+               break;
+            case 6:
+               lookupStudent();
+               break;
+            case 7:
+               lookupTeachers();
+               break;
+            case 8:
+               showTeachers();
+               break;
+            case 9:
+               showProfit();
+               break;
+         }
       }
    }
 
