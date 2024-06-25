@@ -150,42 +150,52 @@ public class UserChoice {
          System.out.println("SELECT THE NUMBER: ");
 
          int selection = scanner.nextInt();
-         switch (selection){
-            case 1:
-               enroll();
-               break;
-            case 2:
-               assign();
-               break;
-            case 3:
-               showCourses();
-               break;
-            case 4:
-               lookupCourse();
-               break;
-            case 5:
-               showStudents();
-               break;
-            case 6:
-               lookupStudent();
-               break;
-            case 7:
-               lookupTeachers();
-               break;
-            case 8:
-               showTeachers();
-               break;
-            case 9:
-               showProfit();
-               break;
-            case 0:
-               exit = true;
-               break;
-         }
+//         switch (selection){
+//            case 1:
+//               enroll();
+//               break;
+//            case 2:
+//               assign();
+//               break;
+//            case 3:
+//               showCourses();
+//               break;
+//            case 4:
+//               lookupCourse();
+//               break;
+//            case 5:
+//               showStudents();
+//               break;
+//            case 6:
+//               lookupStudent();
+//               break;
+//            case 7:
+//               lookupTeachers();
+//               break;
+//            case 8:
+//               showTeachers();
+//               break;
+//            case 9:
+//               showProfit();
+//               break;
+//            case 0:
+//               exit = true;
+//               break;
+//         }
       }
    }
 
 
+public static void moneySpent(int[] Salaries, int courseBookCost){
+      int totalSalary = 0;
+
+      for(int salary : salaries){
+         totalSalary += salary;
+      }
+      int totalSpent = totalSalary + courseBookCost;
+   System.out.println("Total cost : " + totalSpent);
+
+}
 
 
 
