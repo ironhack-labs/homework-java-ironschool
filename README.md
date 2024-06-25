@@ -12,11 +12,11 @@ Let's walk through the details of the homework:
 
 ### Classes
 
-Three main classes are necessary to complete this homework: **Teacher**, **Student** and **Course**.
+Three main classes are necessary to complete this homework: **org.example.Teacher**, **Student** and **Course**.
 
 <br>
 
-**Teacher class**
+**org.example.Teacher class**
 
 This class will have:
 
@@ -38,7 +38,7 @@ This class will have:
 - Variable called `name` of data type `string` (Private member)
 - Variable called `price` of data type `double`, representing the price of this course (Private member)
 - Variable called `money_earned` of data type `double`, representing the total money earned by this course (Private member)
-- Nullable variable called `teacher` of data type `Teacher` (Private member)
+- Nullable variable called `teacher` of data type `org.example.Teacher` (Private member)
 - A parameterized constructor that takes `name` and `price`
 - Public Getter functions to access these variables
 - Public Setter functions to change these variables
