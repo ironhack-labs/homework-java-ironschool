@@ -34,10 +34,8 @@ public class Main {
             System.out.println("Enter teacher details for Teacher " + (i + 1));
             System.out.print("Name: ");
             String teacherName = scanner.nextLine();
-            System.out.print("Email: ");
-            String teacherEmail = scanner.nextLine();
 
-            Teacher teacher = new Teacher(teacherName, teacherEmail);
+            Teacher teacher = new Teacher(teacherName, 60000);
             teachers.add(teacher);
         }
 
@@ -47,7 +45,7 @@ public class Main {
             System.out.print("Name: ");
             String courseName = scanner.nextLine();
 
-            Course course = new Course(courseName);
+            Course course = new Course(courseName, 100);
             courses.add(course);
         }
 

@@ -62,7 +62,6 @@ public class Student {
     public void showStudent(Student student)
     {
         System.out.println("Student ID: " + studentId);
-        System.out.println("Student ID: " + studentId);
         System.out.println("Name: " + name);
         System.out.println("Address: " + address);
         System.out.println("Email: " + email);

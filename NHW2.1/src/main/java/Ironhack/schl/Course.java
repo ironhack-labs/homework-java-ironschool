@@ -7,7 +7,7 @@ public class Course {
     private double moneyEarned;
     private Teacher teacher;
 
-    public Course(double price, String name) {
+    public Course(String name, double price) {
         this.price = price;
         this.name = name;
     }
