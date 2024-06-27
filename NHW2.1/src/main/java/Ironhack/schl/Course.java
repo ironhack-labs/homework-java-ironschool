@@ -9,13 +9,13 @@ public class Course {
 
     // New constructor to add
     public Course(String courseID, String name, double price) {
-        this.courseID = courseID;
+        this.courseID = UUID.randomUUID().toString();
         this.name = name;
         this.price = price;
-        this.moneyEarned = 0.0; // Initialize moneyEarned to 0
+        this.moneyEarned = 0; // Initialize moneyEarned to 0
     }
 
-
+    // Getter methods
     public Course(String name, double price) {
         this.price = price;
         this.name = name;
@@ -41,6 +41,7 @@ public class Course {
         return price;
     }
 
+    // Setter methods
     public void setPrice(double price) {
         this.price = price;
     }
