@@ -7,6 +7,15 @@ public class Course {
     private double moneyEarned;
     private Teacher teacher;
 
+    // New constructor to add
+    public Course(String courseID, String name, double price) {
+        this.courseID = courseID;
+        this.name = name;
+        this.price = price;
+        this.moneyEarned = 0.0; // Initialize moneyEarned to 0
+    }
+
+
     public Course(String name, double price) {
         this.price = price;
         this.name = name;

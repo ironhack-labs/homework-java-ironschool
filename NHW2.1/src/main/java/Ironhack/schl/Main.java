@@ -1,6 +1,5 @@
 package Ironhack.schl;
 
-import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
@@ -10,6 +9,9 @@ public class Main {
         // Prompt the user for the name of the school
         System.out.print("Enter the name of the school: ");
         String schoolName = scanner.nextLine();
+
+        // Create the SchoolManagementSystem instance
+        SchoolManagementSystem sms = new SchoolManagementSystem();
 
         // Prompt the user for the number of teachers, courses, and students
         System.out.print("Enter the number of teachers: ");
@@ -24,11 +26,6 @@ public class Main {
         int numStudents = scanner.nextInt();
         scanner.nextLine();
 
-        // Create ArrayLists to store teachers, courses, and students
-        ArrayList<Teacher> teachers = new ArrayList<>();
-        ArrayList<Course> courses = new ArrayList<>();
-        ArrayList<Student> students = new ArrayList<>();
-
         // Collect and store teacher details
         for (int i = 0; i < numTeachers; i++) {
             System.out.println("Enter teacher details for Teacher " + (i + 1));
@@ -36,7 +33,7 @@ public class Main {
             String teacherName = scanner.nextLine();
 
             Teacher teacher = new Teacher(teacherName, 60000);
-            teachers.add(teacher);
+            sms.teachers.put(Integer.toString(i + 1), teacher);
         }
 
         // Collect and store course details
@@ -45,8 +42,8 @@ public class Main {
             System.out.print("Name: ");
             String courseName = scanner.nextLine();
 
-            Course course = new Course(courseName, 100);
-            courses.add(course);
+            Course course = new Course(Integer.toString(i + 1), courseName, 100);
+            sms.courses.put(Integer.toString(i + 1), course);
         }
 
         // Collect and store student details
@@ -60,12 +57,49 @@ public class Main {
             String studentEmail = scanner.nextLine();
 
             Student student = new Student(studentName, studentAddress, studentEmail);
-            students.add(student);
+            sms.students.put(Integer.toString(i + 1), student);
         }
 
-        // Close the scanner
-        scanner.close();
+        // Main loop to handle commands
+        while (true) {
+            System.out.println("Enter command:");
+            String command = scanner.nextLine();
+            String[] parts = command.split(" ");
 
-        // You can now use the ArrayLists to store and manipulate the data
+            try {
+                switch (parts[0]) {
+                    case "ENROLL":
+                        sms.enrollStudent(parts[1], parts[2]);
+                        break;
+                    case "ASSIGN":
+                        sms.assignTeacher(parts[1], parts[2]);
+                        break;
+                    case "SHOW":
+                        if (parts[1].equals("COURSES")) {
+                            sms.showCourses();
+                        } else if (parts[1].equals("STUDENTS")) {
+                            sms.showStudents();
+                        } else if (parts[1].equals("TEACHERS")) {
+                            sms.showTeachers();
+                        } else if (parts[1].equals("PROFIT")) {
+                            sms.showProfit();
+                        }
+                        break;
+                    case "LOOKUP":
+                        if (parts[1].equals("COURSE")) {
+                            sms.lookupCourse(parts[2]);
+                        } else if (parts[1].equals("STUDENT")) {
+                            sms.lookupStudent(parts[2]);
+                        } else if (parts[1].equals("TEACHER")) {
+                            sms.lookupTeacher(parts[2]);
+                        }
+                        break;
+                    default:
+                        System.out.println("Unknown command");
+                }
+            } catch (Exception e) {
+                System.out.println("Error executing command: " + e.getMessage());
+            }
+        }
     }
 }

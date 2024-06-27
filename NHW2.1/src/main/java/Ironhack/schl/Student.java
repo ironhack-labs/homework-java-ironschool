@@ -76,5 +76,16 @@ public class Student {
         } else {
             System.out.println("Student ID not found");
         }
+
+    }
+    @Override
+    public String toString() {
+        return "Student{" +
+                "studentId='" + studentId + '\'' +
+                ", name='" + name + '\'' +
+                ", address='" + address + '\'' +
+                ", email='" + email + '\'' +
+                ", course=" + (course != null ? course.getName() : "None") +
+                '}';
     }
 }
