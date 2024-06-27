@@ -5,11 +5,12 @@ public class Teacher {
     private String name;
     private double salary;
 
+    //Constructor
     public Teacher(String name, double salary) {
         this.name = name;
         this.salary = salary;
     }
-
+    //Getter Methods
     public String getTeacherId() {
         return teacherId;
     }
@@ -21,7 +22,7 @@ public class Teacher {
     public String getName() {
         return name;
     }
-
+    //Setter Methods
     public void setName(String name) {
         this.name = name;
     }
