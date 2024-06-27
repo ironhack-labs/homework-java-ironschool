@@ -9,7 +9,7 @@ public class Course {
 
     // New constructor to add
     public Course(String courseID, String name, double price) {
-        this.courseID = UUID.randomUUID().toString();
+        this.courseID = courseID;
         this.name = name;
         this.price = price;
         this.moneyEarned = 0; // Initialize moneyEarned to 0
