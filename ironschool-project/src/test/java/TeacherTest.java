@@ -36,6 +36,7 @@ public class TeacherTest {
 
         assertTrue(toString.contains(teacher.getTeacherId()));
         assertTrue(toString.contains("Juan Pérez"));
+        // prueba
         assertTrue(toString.contains("5000.0"));
     }
 }
