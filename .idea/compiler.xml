@@ -9,5 +9,8 @@
         <module name="ironschool-project" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="Ironschool-project2" target="21" />
+    </bytecodeTargetLevel>
   </component>
 </project>
