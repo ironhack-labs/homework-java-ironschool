@@ -2,7 +2,6 @@ package com.ironhack.ironschool.model;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
-
 public class Course {
 
     private static int counter = 1;
