@@ -1,16 +1,33 @@
 package com.ironhack.ironschool.model;
 
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 public class Course {
 
-    private int counter = 1;
+    private static int counter = 1;
     private String courseId;
+
+    @NotBlank(message = "Course name cannot be empty")
     private String name;
-    private double salary;
+
+    @Min(value = 0, message = "Price cannot be negative")
+    private double price;
+
+    private double moneyEarned;
+
     private Teacher teacher;
 
-    public Course(String name , double salary) {
+    public Course() {
+        this.courseId = "C" + counter++;
+        this.moneyEarned = 0;
+    }
+
+    public Course(String name, double price) {
+        this.courseId = "C" + counter++;
         this.name = name;
-        this.salary=salary;
+        this.price = price;
+        this.moneyEarned = 0;
+        this.teacher = null;
     }
 
 
@@ -18,24 +35,16 @@ public class Course {
         return courseId;
     }
 
-    public void setCourseId(String courseId) {
-        this.courseId = courseId;
-    }
-
     public String getName() {
         return name;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public double getPrice() {
+        return price;
     }
 
-    public double getSalary() {
-        return salary;
-    }
-
-    public void setSalary(double salary) {
-        this.salary = salary;
+    public double getMoneyEarned() {
+        return moneyEarned;
     }
 
     public Teacher getTeacher() {
