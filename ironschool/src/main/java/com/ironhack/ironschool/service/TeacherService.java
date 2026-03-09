@@ -1,5 +1,6 @@
 package com.ironhack.ironschool.service;
 
+import com.ironhack.ironschool.exception.TeacherNotFoundException;
 import com.ironhack.ironschool.model.Teacher;
 import org.springframework.stereotype.Service;
 
@@ -28,7 +29,7 @@ public class TeacherService {
             }
         }
 
-        throw new RuntimeException("Teacher not found");
+        throw new TeacherNotFoundException(teacherId);
     }
 
     public void deleteTeacher(String teacherId) {

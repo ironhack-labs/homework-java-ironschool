@@ -1,5 +1,6 @@
 package com.ironhack.ironschool.service;
 
+import com.ironhack.ironschool.exception.StudentNotFoundException;
 import com.ironhack.ironschool.model.Student;
 import org.springframework.stereotype.Service;
 
@@ -28,11 +29,10 @@ public class StudentService {
             }
         }
 
-        throw new RuntimeException("Student not found");
+        throw new StudentNotFoundException(studentId);
     }
 
     public void deleteStudent(String studentId) {
-
         Student student = getStudentById(studentId);
         students.remove(student);
     }

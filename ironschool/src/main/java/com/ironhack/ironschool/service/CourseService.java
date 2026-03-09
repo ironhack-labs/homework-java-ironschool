@@ -1,5 +1,6 @@
 package com.ironhack.ironschool.service;
 
+import com.ironhack.ironschool.exception.CourseNotFoundException;
 import com.ironhack.ironschool.model.Course;
 import com.ironhack.ironschool.model.Student;
 import com.ironhack.ironschool.model.Teacher;
@@ -38,7 +39,7 @@ public class CourseService {
             }
         }
 
-        throw new RuntimeException("Course not found");
+        throw new CourseNotFoundException(courseId);
     }
 
     public void deleteCourse(String courseId) {
