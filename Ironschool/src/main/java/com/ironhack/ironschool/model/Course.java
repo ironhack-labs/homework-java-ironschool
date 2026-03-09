@@ -42,6 +42,18 @@ public class Course {
         return teacher;
     }
 
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+
+    public void setMoneyEarned(double moneyEarned) {
+        this.moneyEarned = moneyEarned;
+    }
+
     public void setTeacher(Teacher teacher) {
         this.teacher = teacher;
     }
