@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 public class Course {
 
     private static int counter = 1;
-    private String courseId;
+    private  String courseId;
 
     @NotBlank(message = "Course name cannot be empty")
     private String name;
