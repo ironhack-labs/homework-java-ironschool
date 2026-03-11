@@ -9,4 +9,8 @@ public interface TeacherService {
     Teacher createTeacher(String name,double salary);
     List<Teacher> getAllTeachers();
     Teacher getTeacherById(String id);
+
+    void updateTeacher(String id, String name, double salary);
+
+    void deleteTeacher(String id);
 }

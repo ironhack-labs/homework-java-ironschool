@@ -5,7 +5,9 @@ import com.example.demo.Model.Teacher;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
+
 class CourseServiceImplTest {
+
     CourseServiceImpl courseService = new CourseServiceImpl();
 
     @Test
@@ -25,8 +27,10 @@ class CourseServiceImplTest {
 
         Course found = courseService.findById(course.getCourseId());
 
+        assertNotNull(found);
         assertEquals(course.getCourseId(), found.getCourseId());
     }
+
     @Test
     void getAllCourses() {
         courseService.createCourse(new Course("Java", 500));
@@ -46,5 +50,4 @@ class CourseServiceImplTest {
 
         assertEquals(teacher, course.getTeacher());
     }
-
 }
