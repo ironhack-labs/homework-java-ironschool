@@ -18,11 +18,8 @@ public class Teacher {
     public String getName(){
         return  name;
     }
-    private double getSalary(){
+    public double getSalary(){
         return salary;
-    }
-    public void setTeacherId(String teacherId){
-        this.teacherId=teacherId;
     }
     public void setName(String name){
         this.name=name;

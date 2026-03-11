@@ -3,14 +3,24 @@ package com.example.demo.Service;
 import com.example.demo.Model.Course;
 import com.example.demo.Model.Student;
 
-import java.util.Collection;
+import java.util.List;
 
 public interface StudentService {
-    Student createStudent(Student student);
 
-    Student findById(String id);
+    Student createStudent(String name, String address, String email);
 
-    Collection<Student> getAll();
+    Student getStudentById(String studentId);
 
-    void assignCourse(String studentId, Course course);
+    void updateStudent(String studentId, String newName, String newAddress, String newEmail);
+
+    void deleteStudent(String studentId);
+
+    void enrollStudentInCourse(String studentId, String courseId);
+
+    void unenrollStudentFromCourse(String studentId);
+
+    List<Student> getEnrolledStudents(String courseId);
+
+    Course getCourseForStudent(String studentId);
+
 }

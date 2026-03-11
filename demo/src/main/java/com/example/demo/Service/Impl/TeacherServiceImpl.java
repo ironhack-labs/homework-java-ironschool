@@ -24,8 +24,27 @@ public class TeacherServiceImpl implements TeacherService {
     public List<Teacher> getAllTeachers(){
         return new ArrayList<>( teachers.values());
     }
+
+    @Override
+    public void updateTeacher(String id,String newName,double newSalary){
+        Teacher teacher=teachers.get(id);
+        if(teacher!=null){
+            teacher.setName(newName);
+            teacher.setSalary(newSalary);
+        }
+    }
+
+    @Override
     public Teacher getTeacherById(String id){
+        if (id == null) {
+            throw new IllegalArgumentException("Id can't be null!");
+        }
         return teachers.get(id);
+    }
+
+    @Override
+    public void deleteTeacher(String id){
+        teachers.remove(id);
     }
 
 }
