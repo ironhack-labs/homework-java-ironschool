@@ -1,0 +1,5 @@
+$kind: http-request
+name: Get Courses
+url: "{{base_url}}/v1/courses"
+method: GET
+order: 2000

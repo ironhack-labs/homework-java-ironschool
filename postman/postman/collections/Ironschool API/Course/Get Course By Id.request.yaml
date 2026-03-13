@@ -1,0 +1,15 @@
+$kind: http-request
+name: Get Course By Id
+url: "{{base_url}}/v1/courses/2c6a2e72-62c4-41cf-b0c7-96e8bfd0514f"
+method: GET
+headers:
+  API-Key: "123456"
+body:
+  type: text
+  content: |-
+    {
+        "name": "Advanced Java",
+        "price": 320.0,
+        "moneyEarned": 20000.0
+    }
+order: 1000
